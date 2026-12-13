@@ -1,0 +1,27 @@
+# 依存関係
+node_modules/
+
+# ビルド成果物
+.next/
+out/
+build/
+dist/
+
+# 環境変数 —— 実際のキーを含むため絶対にコミットしないこと。
+# 雛形の .env.local.example だけは追跡する。
+.env
+.env.*
+!.env.local.example
+
+# Claude Code のローカル設定（絶対パスを含むため共有しない）
+.claude/settings.local.json
+
+# エディタ / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ログ
+*.log
+npm-debug.log*

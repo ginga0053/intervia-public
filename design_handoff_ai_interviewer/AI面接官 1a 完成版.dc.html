@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e9ebf0;font-family:'Noto Sans JP',system-ui,sans-serif;color:#1c2333}
+a{color:#2f57d4}a:hover{color:#1e3fa8}
+input,textarea,button{font-family:'Noto Sans JP',system-ui,sans-serif}
+textarea{resize:none}
+@keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes pulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div style="min-height:100vh;padding:22px 0 60px">
+
+  <!-- screen switcher -->
+  <div style="max-width:1180px;margin:0 auto 22px;display:flex;align-items:center;gap:14px;padding:0 20px">
+    <div style="font-size:13px;font-weight:700;color:#4b5568">AI面接官（1a クリーンSaaS）</div>
+    <div style="display:flex;gap:4px;background:#fff;border:1px solid #d9deea;border-radius:11px;padding:4px">
+      <button onClick="{{ showA }}" style="{{ tabAStyle }}">画面A ・ 管理</button>
+      <button onClick="{{ showB }}" style="{{ tabBStyle }}">画面B ・ ES記入</button>
+      <button onClick="{{ showC }}" style="{{ tabCStyle }}">画面C ・ AI面接</button>
+    </div>
+    <sc-if value="{{ showDevice }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;gap:4px;background:#fff;border:1px solid #d9deea;border-radius:11px;padding:4px;margin-left:auto">
+      <button onClick="{{ setSp }}" style="{{ spStyle }}">📱 スマホ</button>
+      <button onClick="{{ setPc }}" style="{{ pcStyle }}">🖥 PC</button>
+    </div>
+    </sc-if>
+  </div>
+
+  <!-- ============ 画面A 管理 ============ -->
+  <sc-if value="{{ isA }}" hint-placeholder-val="{{ true }}">
+  <div style="max-width:1180px;margin:0 auto;padding:0 20px">
+    <div style="background:#fff;border:1px solid #e4e7ee;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(20,30,60,.06)">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:58px;border-bottom:1px solid #e4e7ee">
+        <div style="display:flex;align-items:center;gap:28px">
+          <div style="display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px"><span style="width:26px;height:26px;border-radius:7px;background:#2f57d4;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700">面</span>面接AI</div>
+          <div style="display:flex;gap:4px;font-size:13px">
+            <span style="padding:6px 12px;border-radius:7px;background:#eef2fd;color:#2f57d4;font-weight:600">応募者</span>
+            <span style="padding:6px 12px;border-radius:7px;color:#667085">面接テンプレート</span>
+            <span style="padding:6px 12px;border-radius:7px;color:#667085">設定</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:12.5px;color:#667085;white-space:nowrap">採用担当 田中<span style="width:30px;height:30px;border-radius:50%;background:#dfe5f2;display:grid;place-items:center;font-size:11px;font-weight:600;color:#4b5875">田</span></div>
+      </div>
+      <div style="padding:24px 28px 30px;background:#f7f8fb">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px">
+          <div>
+            <div style="font-size:20px;font-weight:700">応募者管理</div>
+            <div style="white-space:nowrap;font-size:12.5px;color:#667085;margin-top:3px">ABC株式会社 ・ 2027年卒 新卒採用 ・ {{ count }}名</div>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button style="white-space:nowrap;border:1px solid #d4d9e4;background:#fff;color:#3a4358;font:600 13px 'Noto Sans JP';padding:9px 16px;border-radius:8px">CSV出力</button>
+            <button onClick="{{ openAdd }}" style="white-space:nowrap;border:none;background:#2f57d4;color:#fff;font:600 13px 'Noto Sans JP';padding:9px 18px;border-radius:8px;box-shadow:0 1px 2px rgba(47,87,212,.35)">＋ 応募者を追加</button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:14px">
+          <div style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e4e7ee;border-radius:8px;padding:8px 12px;font-size:13px;color:#8a92a6;width:280px">🔍 <span>氏名で検索</span></div>
+          <div style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #e4e7ee;border-radius:8px;padding:8px 12px;font-size:12.5px;color:#3a4358;white-space:nowrap">ステータス：すべて ▾</div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #e4e7ee;border-radius:12px;overflow:hidden">
+          <div style="display:grid;grid-template-columns:170px 140px 110px minmax(0,1fr) minmax(0,1fr) 88px;padding:12px 20px;font-size:11.5px;font-weight:600;color:#8a92a6;border-bottom:1px solid #e4e7ee;background:#fafbfd">
+            <span>氏名</span><span>面接開始予定</span><span>ステータス</span><span>ES記入URL</span><span>面接URL</span><span></span>
+          </div>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+            <div style="{{ r.rowStyle }}">
+              <span style="font-weight:600;font-size:13px">{{ r.name }}</span>
+              <span style="color:#3a4358;font-size:13px;white-space:nowrap">{{ r.time }}</span>
+              <span><span style="{{ r.badgeStyle }}">{{ r.status }}</span></span>
+              <span style="display:flex;align-items:center;gap:6px">
+                <sc-if value="{{ r.esUrl }}" hint-placeholder-val="{{ true }}">
+                  <code style="white-space:nowrap;font:11px ui-monospace,Menlo,monospace;color:#667085;background:#f2f4f8;padding:4px 8px;border-radius:5px;overflow:hidden;text-overflow:ellipsis;max-width:150px">{{ r.esUrl }}</code>
+                  <button onClick="{{ r.copyEs }}" style="white-space:nowrap;border:1px solid #d4d9e4;background:#fff;font:600 11px 'Noto Sans JP';color:#3a4358;padding:5px 9px;border-radius:6px">{{ r.esCopyLabel }}</button>
+                </sc-if>
+                <sc-if value="{{ r.esPending }}" hint-placeholder-val="{{ false }}"><span style="color:#b7bdc9;font-size:12px;white-space:nowrap">ES提出後に発行</span></sc-if>
+              </span>
+              <span style="display:flex;align-items:center;gap:6px">
+                <sc-if value="{{ r.ivUrl }}" hint-placeholder-val="{{ true }}">
+                  <code style="white-space:nowrap;font:11px ui-monospace,Menlo,monospace;color:#667085;background:#f2f4f8;padding:4px 8px;border-radius:5px;overflow:hidden;text-overflow:ellipsis;max-width:150px">{{ r.ivUrl }}</code>
+                  <button onClick="{{ r.copyIv }}" style="white-space:nowrap;border:1px solid #d4d9e4;background:#fff;font:600 11px 'Noto Sans JP';color:#3a4358;padding:5px 9px;border-radius:6px">{{ r.ivCopyLabel }}</button>
+                </sc-if>
+                <sc-if value="{{ r.ivDone }}" hint-placeholder-val="{{ false }}"><span style="color:#b7bdc9;font-size:12px;white-space:nowrap">面接済（無効化）</span></sc-if>
+              </span>
+              <span style="text-align:right"><button onClick="{{ r.openDetail }}" style="white-space:nowrap;border:none;background:none;font:600 12.5px 'Noto Sans JP';color:#2f57d4">{{ r.action }}</button></span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- add modal -->
+  <sc-if value="{{ addOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeAdd }}" style="position:fixed;inset:0;background:rgba(18,24,42,.42);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px">
+    <div onClick="{{ stop }}" style="width:420px;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(20,30,60,.28);animation:fadein .18s ease">
+      <div style="padding:22px 24px 0;display:flex;justify-content:space-between;align-items:center">
+        <div style="font-size:16px;font-weight:700">応募者を追加</div>
+        <button onClick="{{ closeAdd }}" style="white-space:nowrap;border:none;background:none;color:#9aa1b2;font-size:17px;cursor:pointer">✕</button>
+      </div>
+      <div style="padding:16px 24px 22px;display:flex;flex-direction:column;gap:15px">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label style="font-size:12px;font-weight:600;color:#3a4358">氏名 <span style="color:#d43b3b">*</span></label>
+          <input value="{{ addName }}" onInput="{{ setAddName }}" placeholder="例：山田 太郎" style="border:1px solid #d4d9e4;border-radius:8px;padding:11px 12px;font-size:13.5px;color:#1c2333;outline:none">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label style="font-size:12px;font-weight:600;color:#3a4358">面接開始予定時刻 <span style="color:#d43b3b">*</span></label>
+          <div style="display:flex;gap:8px">
+            <input value="{{ addDate }}" onInput="{{ setAddDate }}" style="flex:1;border:1px solid #d4d9e4;border-radius:8px;padding:11px 12px;font-size:13.5px;color:#1c2333;outline:none">
+            <input value="{{ addTime }}" onInput="{{ setAddTime }}" style="width:96px;border:1px solid #d4d9e4;border-radius:8px;padding:11px 12px;font-size:13.5px;color:#1c2333;outline:none">
+          </div>
+        </div>
+        <div style="background:#f5f7fc;border:1px solid #e4e7ee;border-radius:8px;padding:11px 13px;font-size:11.5px;line-height:1.7;color:#667085">追加すると、ES記入用URLと面接用URLが自動発行されます。URLは推測不能なトークンを含み、URLを知っている人のみアクセスできます。</div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:2px">
+          <button onClick="{{ closeAdd }}" style="white-space:nowrap;border:1px solid #d4d9e4;background:#fff;color:#3a4358;font:600 13px 'Noto Sans JP';padding:10px 16px;border-radius:8px;cursor:pointer">キャンセル</button>
+          <button onClick="{{ submitAdd }}" style="white-space:nowrap;border:none;background:#2f57d4;color:#fff;font:600 13px 'Noto Sans JP';padding:10px 18px;border-radius:8px;cursor:pointer">追加してURLを発行</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- detail drawer -->
+  <sc-if value="{{ detailOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeDetail }}" style="position:fixed;inset:0;background:rgba(18,24,42,.42);display:flex;justify-content:flex-end;z-index:50">
+    <div onClick="{{ stop }}" style="width:520px;max-width:92vw;height:100%;background:#fff;overflow-y:auto;box-shadow:-12px 0 40px rgba(20,30,60,.2);animation:fadein .2s ease">
+      <div style="padding:20px 24px 0">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="display:flex;align-items:center;gap:11px"><span style="width:38px;height:38px;border-radius:50%;background:#dfe5f2;display:grid;place-items:center;font-size:13px;font-weight:700;color:#4b5875">{{ detailInitial }}</span><div><div style="font-size:16px;font-weight:700">{{ detailName }}</div><div style="white-space:nowrap;font-size:11.5px;color:#667085">面接予定 {{ detailTime }}</div></div></div>
+          <button onClick="{{ closeDetail }}" style="white-space:nowrap;border:none;background:none;color:#9aa1b2;font-size:17px;cursor:pointer">✕</button>
+        </div>
+        <div style="display:flex;gap:2px;margin-top:16px;border-bottom:1px solid #e4e7ee">
+          <button onClick="{{ showEsTab }}" style="{{ esTabStyle }}">エントリーシート</button>
+          <button onClick="{{ showLogTab }}" style="{{ logTabStyle }}">発話ログ</button>
+        </div>
+      </div>
+
+      <sc-if value="{{ esTabActive }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:18px 24px 28px;display:flex;flex-direction:column;gap:15px;font-size:13px">
+        <div style="background:#f5f7fc;border:1px solid #e4e7ee;border-radius:8px;padding:10px 13px;font-size:11.5px;color:#667085;line-height:1.6">このESは面接開始時点のスナップショットです。以下は主要項目の抜粋です。</div>
+        <div><div style="font-size:11px;font-weight:600;color:#8a92a6;margin-bottom:3px">氏名 / 性別 / 生年月日</div>佐藤 花子 ・ 女性 ・ 2004/05/12</div>
+        <div><div style="font-size:11px;font-weight:600;color:#8a92a6;margin-bottom:3px">学校名・学部・学科・専攻</div>名城大学 理工学部 情報工学科</div>
+        <div><div style="font-size:11px;font-weight:600;color:#8a92a6;margin-bottom:3px">学校・学部・学科を選んだ理由</div><div style="line-height:1.75;color:#3a4358">幼少期からものづくりに興味があり、ソフトウェアで社会課題を解決したいと考え、情報工学を専攻できる本学科を選びました。特に組込み分野の授業に惹かれました。</div></div>
+        <div><div style="font-size:11px;font-weight:600;color:#8a92a6;margin-bottom:5px">学習経験のある言語</div><div style="display:flex;gap:6px;flex-wrap:wrap"><span style="white-space:nowrap;font-size:11.5px;background:#eef2fd;color:#2f57d4;font-weight:600;padding:4px 10px;border-radius:99px">C言語</span><span style="white-space:nowrap;font-size:11.5px;background:#eef2fd;color:#2f57d4;font-weight:600;padding:4px 10px;border-radius:99px">Python</span><span style="white-space:nowrap;font-size:11.5px;background:#eef2fd;color:#2f57d4;font-weight:600;padding:4px 10px;border-radius:99px">JavaScript</span></div></div>
+        <div><div style="font-size:11px;font-weight:600;color:#8a92a6;margin-bottom:3px">生成AIの利活用事例</div><div style="line-height:1.75;color:#3a4358">卒業研究のコードレビューやエラー解決の壁打ちにClaudeを活用し、実装スピードと理解度が向上しました。</div></div>
+        <div><div style="font-size:11px;font-weight:600;color:#8a92a6;margin-bottom:3px">希望する業務 / 勤務地</div>アプリケーション開発・AIシステム開発 ／ 名古屋本社</div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ logTabActive }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:18px 24px 28px">
+        <div style="white-space:nowrap;font-size:11.5px;color:#667085;margin-bottom:14px">7/18 10:00 開始 ・ 21分04秒 ・ 質問8件（面接完了）</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;gap:10px">
+            <span style="flex:none;width:28px;height:28px;border-radius:50%;background:#2f57d4;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff">AI</span>
+            <div><div style="font-size:10.5px;color:#8a92a6;margin-bottom:3px">00:12 ・ AI面接官</div><div style="font-size:12.5px;line-height:1.7;background:#f5f6f9;border:1px solid #e9ecf2;border-radius:4px 12px 12px 12px;padding:10px 13px">本日はお時間をいただきありがとうございます。まず、志望動機についてお聞かせください。</div></div>
+          </div>
+          <div style="display:flex;gap:10px">
+            <span style="flex:none;width:28px;height:28px;border-radius:50%;background:#dfe5f2;display:grid;place-items:center;font-size:10px;font-weight:700;color:#4b5875">佐</span>
+            <div><div style="font-size:10.5px;color:#8a92a6;margin-bottom:3px">00:28 ・ 応募者</div><div style="font-size:12.5px;line-height:1.7;background:#eef2fd;border:1px solid #dde5fb;border-radius:4px 12px 12px 12px;padding:10px 13px">はい。組込みとアプリ開発の両面で社会課題を解決できる点に魅力を感じ、貴社を志望しました。</div></div>
+          </div>
+          <div style="display:flex;gap:10px">
+            <span style="flex:none;width:28px;height:28px;border-radius:50%;background:#2f57d4;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff">AI</span>
+            <div><div style="font-size:10.5px;color:#8a92a6;margin-bottom:3px">01:05 ・ AI面接官</div><div style="font-size:12.5px;line-height:1.7;background:#f5f6f9;border:1px solid #e9ecf2;border-radius:4px 12px 12px 12px;padding:10px 13px">ありがとうございます。ESに記載の卒業研究について、もう少し詳しく教えていただけますか。</div></div>
+          </div>
+          <div style="text-align:center;font-size:11px;color:#9aa1b2;padding:4px">・・・ 全38発話 ・・・</div>
+        </div>
+      </div>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+  </sc-if>
+
+  <!-- ============ 画面B ES記入（スマホ） ============ -->
+  <sc-if value="{{ isBsp }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:center">
+    <div style="width:390px;background:#fff;border-radius:26px;box-shadow:0 18px 50px rgba(20,30,60,.16);overflow:hidden;border:8px solid #1c2333">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 22px 3px;font-size:12px;font-weight:600"><span>9:41</span><span style="letter-spacing:2px">▮▮▮ ⏻</span></div>
+      <div style="padding:14px 20px 12px;border-bottom:1px solid #eef0f5">
+        <div style="font-size:11px;font-weight:600;color:#2f57d4;letter-spacing:.05em">ABC株式会社 2027年卒採用</div>
+        <div style="font-size:17px;font-weight:700;margin-top:2px">エントリーシート</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:11px">
+          <div style="flex:1;height:5px;border-radius:99px;background:#eef0f5;overflow:hidden"><div style="width:{{ esPct }};height:100%;background:#2f57d4;border-radius:99px;transition:width .3s"></div></div>
+          <span style="white-space:nowrap;font-size:11px;font-weight:600;color:#667085">{{ esStep }} / 6</span>
+        </div>
+        <div style="font-size:12px;font-weight:600;color:#3a4358;margin-top:6px">{{ esSectionTitle }}</div>
+      </div>
+
+      <div style="height:440px;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:16px">
+        <sc-for list="{{ esFields }}" as="f" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <label style="font-size:12px;font-weight:600;color:#3a4358;line-height:1.5">{{ f.label }} <span style="{{ f.reqStyle }}">*</span></label>
+            <sc-if value="{{ f.isInput }}" hint-placeholder-val="{{ true }}">
+              <input value="{{ f.value }}" placeholder="{{ f.ph }}" style="border:1px solid #d4d9e4;border-radius:9px;padding:12px 13px;font-size:14px;color:#1c2333;outline:none"></sc-if>
+            <sc-if value="{{ f.isArea }}" hint-placeholder-val="{{ false }}">
+              <div style="border:1px solid #d4d9e4;border-radius:9px;padding:12px 13px;font-size:13.5px;line-height:1.75;color:#1c2333;min-height:92px">{{ f.value }}</div>
+              <div style="font-size:11px;color:#9aa1b2;text-align:right">{{ f.count }}</div></sc-if>
+            <sc-if value="{{ f.isChips }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:7px;flex-wrap:wrap">
+                <sc-for list="{{ f.chips }}" as="c" hint-placeholder-count="4"><span style="{{ c.style }}">{{ c.label }}</span></sc-for>
+              </div></sc-if>
+            <sc-if value="{{ f.isSeg }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:8px">
+                <sc-for list="{{ f.segs }}" as="s" hint-placeholder-count="2"><span style="{{ s.style }}">{{ s.label }}</span></sc-for>
+              </div></sc-if>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;gap:10px;padding:12px 20px 20px;border-top:1px solid #eef0f5">
+        <sc-if value="{{ esCanBack }}" hint-placeholder-val="{{ false }}"><button onClick="{{ esBack }}" style="white-space:nowrap;flex:1;border:1px solid #d4d9e4;background:#fff;color:#3a4358;font:600 14px 'Noto Sans JP';padding:13px;border-radius:12px;cursor:pointer">戻る</button></sc-if>
+        <sc-if value="{{ esCanBackNo }}" hint-placeholder-val="{{ true }}"><button style="white-space:nowrap;flex:1;border:1px solid #eef0f5;background:#fafbfd;color:#c2c8d4;font:600 14px 'Noto Sans JP';padding:13px;border-radius:12px">一時保存</button></sc-if>
+        <button onClick="{{ esNext }}" style="white-space:nowrap;flex:2;border:none;background:#2f57d4;color:#fff;font:600 14px 'Noto Sans JP';padding:13px;border-radius:12px;cursor:pointer">{{ esNextLabel }}</button>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ 画面C 面接（スマホ） ============ -->
+  <sc-if value="{{ isCsp }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:center">
+    <div style="width:390px;background:#fff;border-radius:26px;box-shadow:0 18px 50px rgba(20,30,60,.16);overflow:hidden;border:8px solid #1c2333">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 22px 3px;font-size:12px;font-weight:600"><span>10:02</span><span style="letter-spacing:2px">▮▮▮ ⏻</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 20px">
+        <div>
+          <div style="font-size:11px;font-weight:600;color:#667085">ABC株式会社</div>
+          <div style="font-size:14px;font-weight:700">一次面接（AI面接官）</div>
+        </div>
+        <span style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#d43b3b;background:#fdecec;padding:5px 11px;border-radius:99px;white-space:nowrap"><span style="width:7px;height:7px;border-radius:50%;background:#d43b3b"></span>{{ clock }}</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;padding:24px 20px 8px">
+        <div style="position:relative;width:168px;height:168px;display:grid;place-items:center">
+          <div style="{{ ring1Style }}"></div>
+          <div style="{{ ring2Style }}"></div>
+          <div style="position:relative;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 32% 28%, #5f7ff0, #2543ab 75%);box-shadow:0 10px 30px rgba(47,87,212,.4);display:flex;align-items:center;justify-content:center;gap:4px">
+            {{ eqBars }}
+          </div>
+        </div>
+        <div style="font-size:13px;font-weight:600;color:{{ statusColor }};margin-top:14px;min-height:20px">{{ statusText }}</div>
+      </div>
+
+      <div style="margin:12px 16px 0;background:#f5f6f9;border:1px solid #e4e7ee;border-radius:14px;padding:15px 17px;min-height:96px">
+        <div style="font-size:10.5px;font-weight:700;color:#8a92a6;letter-spacing:.08em;margin-bottom:5px">質問 {{ qNum }} / 8</div>
+        <div style="font-size:14.5px;font-weight:600;line-height:1.75">{{ question }}</div>
+      </div>
+      <div style="margin:10px 16px 0;font-size:12px;color:#9aa1b2;line-height:1.6;padding:0 4px;min-height:34px">{{ answerPreview }}</div>
+
+      <div style="display:flex;align-items:center;justify-content:center;gap:26px;padding:18px 20px 24px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><span style="width:52px;height:52px;border-radius:50%;border:1px solid #d4d9e4;background:#fff;display:grid;place-items:center;font-size:19px">🎙</span><span style="white-space:nowrap;font-size:10.5px;color:#667085">ミュート</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><button onClick="{{ restart }}" style="white-space:nowrap;width:64px;height:64px;border-radius:50%;background:#d43b3b;color:#fff;border:none;font:700 13px 'Noto Sans JP';box-shadow:0 6px 18px rgba(212,59,59,.35);cursor:pointer">終了</button><span style="white-space:nowrap;font-size:10.5px;color:#667085">面接を終える</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><span style="width:52px;height:52px;border-radius:50%;border:1px solid #d4d9e4;background:#fff;display:grid;place-items:center;font-size:17px">字</span><span style="white-space:nowrap;font-size:10.5px;color:#667085">字幕</span></div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ 画面B ES記入（PC） ============ -->
+  <sc-if value="{{ isBpc }}" hint-placeholder-val="{{ false }}">
+  <div style="max-width:1000px;margin:0 auto;padding:0 20px">
+    <div style="background:#fff;border:1px solid #e4e7ee;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(20,30,60,.06)">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:60px;border-bottom:1px solid #e4e7ee">
+        <div style="display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px"><span style="width:26px;height:26px;border-radius:7px;background:#2f57d4;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700">面</span>ABC株式会社 <span style="font-weight:500;color:#8a92a6;font-size:13px">2027年卒採用</span></div>
+        <div style="font-size:12.5px;color:#667085;white-space:nowrap">下書きは自動保存されます</div>
+      </div>
+      <div style="display:grid;grid-template-columns:248px 1fr">
+        <div style="border-right:1px solid #e4e7ee;padding:24px 20px;background:#fafbfd">
+          <div style="font-size:19px;font-weight:700;margin-bottom:4px">エントリーシート</div>
+          <div style="font-size:12px;color:#667085;margin-bottom:20px">全6セクション</div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <sc-for list="{{ esNav }}" as="n" hint-placeholder-count="6">
+              <div onClick="{{ n.go }}" style="{{ n.style }}"><span style="{{ n.numStyle }}">{{ n.num }}</span>{{ n.name }}</div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="padding:28px 34px 30px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+            <div style="font-size:17px;font-weight:700">{{ esSectionTitle }}</div>
+            <div style="white-space:nowrap;font-size:12px;font-weight:600;color:#667085">{{ esStep }} / 6</div>
+          </div>
+          <div style="height:5px;border-radius:99px;background:#eef0f5;overflow:hidden;margin-bottom:24px"><div style="width:{{ esPct }};height:100%;background:#2f57d4;border-radius:99px;transition:width .3s"></div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
+            <sc-for list="{{ esFields }}" as="f" hint-placeholder-count="4">
+              <div style="{{ f.pcCol }}display:flex;flex-direction:column;gap:8px">
+                <label style="font-size:12.5px;font-weight:600;color:#3a4358;line-height:1.5">{{ f.label }} <span style="{{ f.reqStyle }}">*</span></label>
+                <sc-if value="{{ f.isInput }}" hint-placeholder-val="{{ true }}">
+                  <input value="{{ f.value }}" placeholder="{{ f.ph }}" style="border:1px solid #d4d9e4;border-radius:9px;padding:11px 13px;font-size:14px;color:#1c2333;outline:none"></sc-if>
+                <sc-if value="{{ f.isArea }}" hint-placeholder-val="{{ false }}">
+                  <div style="border:1px solid #d4d9e4;border-radius:9px;padding:12px 13px;font-size:13.5px;line-height:1.75;color:#1c2333;min-height:88px">{{ f.value }}</div>
+                  <div style="font-size:11px;color:#9aa1b2;text-align:right">{{ f.count }}</div></sc-if>
+                <sc-if value="{{ f.isChips }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;gap:7px;flex-wrap:wrap">
+                    <sc-for list="{{ f.chips }}" as="c" hint-placeholder-count="4"><span style="{{ c.style }}">{{ c.label }}</span></sc-for>
+                  </div></sc-if>
+                <sc-if value="{{ f.isSeg }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;gap:8px">
+                    <sc-for list="{{ f.segs }}" as="s" hint-placeholder-count="2"><span style="{{ s.style }}">{{ s.label }}</span></sc-for>
+                  </div></sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:28px;padding-top:20px;border-top:1px solid #eef0f5">
+            <sc-if value="{{ esCanBack }}" hint-placeholder-val="{{ false }}"><button onClick="{{ esBack }}" style="white-space:nowrap;border:1px solid #d4d9e4;background:#fff;color:#3a4358;font:600 13.5px 'Noto Sans JP';padding:11px 20px;border-radius:9px;cursor:pointer">戻る</button></sc-if>
+            <button style="white-space:nowrap;border:1px solid #d4d9e4;background:#fff;color:#3a4358;font:600 13.5px 'Noto Sans JP';padding:11px 20px;border-radius:9px;cursor:pointer">一時保存</button>
+            <button onClick="{{ esNext }}" style="white-space:nowrap;border:none;background:#2f57d4;color:#fff;font:600 13.5px 'Noto Sans JP';padding:11px 24px;border-radius:9px;cursor:pointer">{{ esNextLabel }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ 画面C 面接（PC） ============ -->
+  <sc-if value="{{ isCpc }}" hint-placeholder-val="{{ false }}">
+  <div style="max-width:1000px;margin:0 auto;padding:0 20px">
+    <div style="background:#0f1524;border:1px solid #e4e7ee;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(20,30,60,.14)">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:56px;border-bottom:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:center;gap:10px;color:#fff"><span style="width:24px;height:24px;border-radius:6px;background:#2f57d4;display:grid;place-items:center;font-size:11px;font-weight:700">面</span><div><div style="font-size:13.5px;font-weight:700">一次面接（AI面接官）</div><div style="font-size:10.5px;color:#8a93ad">ABC株式会社 ・ 佐藤 花子 さん</div></div></div>
+        <span style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#ff8a8a;background:rgba(255,120,120,.14);padding:6px 12px;border-radius:99px;white-space:nowrap"><span style="width:7px;height:7px;border-radius:50%;background:#ff8a8a"></span>{{ clock }}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 380px;min-height:440px">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:40px;background:radial-gradient(600px 400px at 50% 40%, rgba(47,87,212,.22), transparent)">
+          <div style="position:relative;width:240px;height:240px;display:grid;place-items:center">
+            <div style="{{ ringPc1 }}"></div>
+            <div style="{{ ringPc2 }}"></div>
+            <div style="position:relative;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 32% 28%, #5f7ff0, #2543ab 75%);box-shadow:0 14px 44px rgba(47,87,212,.5);display:flex;align-items:center;justify-content:center;gap:6px">
+              {{ eqBarsPc }}
+            </div>
+          </div>
+          <div style="font-size:15px;font-weight:600;color:{{ statusColorPc }};min-height:22px">{{ statusText }}</div>
+        </div>
+        <div style="border-left:1px solid rgba(255,255,255,.08);padding:26px 26px 22px;display:flex;flex-direction:column;background:rgba(255,255,255,.02)">
+          <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 18px">
+            <div style="font-size:10.5px;font-weight:700;color:#8a93ad;letter-spacing:.08em;margin-bottom:6px">質問 {{ qNum }} / 8</div>
+            <div style="font-size:15px;font-weight:600;line-height:1.75;color:#eef1f7">{{ question }}</div>
+          </div>
+          <div style="margin-top:16px;font-size:12.5px;color:#8a93ad;line-height:1.7;min-height:40px;flex:1">{{ answerPreview }}</div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><span style="width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:18px">🎙</span><span style="white-space:nowrap;font-size:10.5px;color:#8a93ad">ミュート</span></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><button onClick="{{ restart }}" style="white-space:nowrap;width:58px;height:58px;border-radius:50%;background:#e14b4b;color:#fff;border:none;font:700 13px 'Noto Sans JP';box-shadow:0 6px 18px rgba(225,75,75,.4);cursor:pointer">終了</button><span style="white-space:nowrap;font-size:10.5px;color:#8a93ad">面接を終える</span></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><span style="width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:16px">字</span><span style="white-space:nowrap;font-size:10.5px;color:#8a93ad">字幕</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1220,&quot;height&quot;:760}}">
+class Component extends DCLogic {
+  state = {
+    screen: 'A', device: 'sp',
+    addOpen: false, addName: '', addDate: '2026/07/22', addTime: '14:00',
+    detailOpen: false, detailIdx: 0, detailTab: 'es',
+    copied: {},
+    esStep: 1,
+    // interview
+    qIdx: 0, phase: 'speaking', seconds: 754,
+    rows: [
+      {name:'佐藤 花子', time:'7/18 (土) 10:00', status:'ES提出済', kind:'submitted', es:'/es/a8f3k2mq…', iv:'/iv/p2x9vwtd…', action:'詳細 →'},
+      {name:'鈴木 一郎', time:'7/18 (土) 13:00', status:'面接予定', kind:'scheduled', es:'/es/kd82hs0a…', iv:'/iv/m4nq18re…', action:'詳細 →'},
+      {name:'高橋 美咲', time:'7/21 (火) 15:30', status:'ES未提出', kind:'unsubmitted', es:'/es/zw31bnc7…', iv:null, action:'詳細 →'},
+      {name:'伊藤 健太', time:'7/15 (水) 11:00', status:'面接完了', kind:'done', es:'/es/q7ru50sd…', iv:null, action:'ログ →'},
+    ],
+  };
+
+  questions = [
+    '本日はお時間をいただきありがとうございます。まず、自己紹介と志望動機を簡単にお聞かせください。',
+    'エントリーシートに記載の卒業研究テーマについて、詳しく教えていただけますか。',
+    'エントリーシートに、生成AIを自己学習に活用されたとありますね。具体的にどのような場面で、どのように活用されたか教えていただけますか。',
+    'これまでで最も苦労した経験と、それをどう乗り越えたかを教えてください。',
+    'チーム開発の経験について、あなたが担った役割を教えてください。',
+    '入社する会社を決めるにあたって重視していることを、優先順位順に教えてください。',
+    '当社の志望順位と、その理由をお聞かせください。',
+    '最後に、何か質問があればどうぞ。',
+  ];
+  answers = [
+    'あなた：「はい、名城大学で情報工学を専攻しており…」',
+    'あなた：「エッジデバイス上での物体検出の軽量化をテーマに…」',
+    'あなた：「はい、卒業研究のコードレビューにClaudeを使い…」',
+    'あなた：「チーム開発で意見が対立した際に…」',
+    'あなた：「バックエンドの設計とAPI実装を担当し…」',
+    'あなた：「一つ目は技術的に成長できる環境で…」',
+    'あなた：「第一志望です。理由は…」',
+    'あなた：「御社の研修制度について伺えますか…」',
+  ];
+
+  esSections = [
+    { title:'セクション1：基本情報', fields:[
+      {type:'input', label:'氏名', req:true, value:'佐藤 花子'},
+      {type:'seg', label:'性別', req:true, segs:['男性','女性','回答しない'], sel:1},
+      {type:'input', label:'生年月日', req:true, value:'2004/05/12'},
+    ]},
+    { title:'セクション2：学歴・志望理由', fields:[
+      {type:'input', label:'学校名・学部・学科・専攻', req:true, value:'名城大学 理工学部 情報工学科'},
+      {type:'area', label:'上記学校・学部・学科・専攻を選んだ理由', req:true, value:'幼少期からものづくりに興味があり、ソフトウェアで社会課題を解決したいと考え、情報工学を専攻できる本学科を選びました。', max:400},
+      {type:'area', label:'所属ゼミ等における研究内容・卒業研究テーマ', req:true, value:'エッジデバイス上での物体検出の軽量化を、モデルの量子化と枝刈りを組み合わせて研究しています。', max:400},
+    ]},
+    { title:'セクション3：プログラミング経験', fields:[
+      {type:'seg', label:'プログラミング言語学習の経験はありますか', req:true, segs:['ある','ない'], sel:0},
+      {type:'chips', label:'学習経験のある言語（複数選択可）', req:false, chips:['C言語','Java','C++','C#','Python','HTML/CSS','SQL','PHP','JavaScript','TypeScript','Go','Ruby','その他'], sel:[0,4,8]},
+      {type:'chips', label:'利用したOS（複数選択可）', req:false, chips:['Windows','Linux','Android','iOS','MacOS','Non-OS'], sel:[0,1,4]},
+      {type:'chips', label:'開発経験領域（複数選択可）', req:false, chips:['フロント/バックエンド','モバイル','デスクトップ','マイコンボード','制御','通信','計算','AI','ゲーム','その他'], sel:[0,7]},
+    ]},
+    { title:'セクション4：自己PR・人物', fields:[
+      {type:'input', label:'得意科目 / 特技', req:false, value:'アルゴリズム / タイピング'},
+      {type:'input', label:'趣味', req:false, value:'電子工作、ボードゲーム'},
+      {type:'area', label:'長所と短所', req:true, value:'長所は粘り強さ。短所は完璧主義な点で、優先順位づけを意識して改善中です。', max:300},
+      {type:'area', label:'人間関係で最も苦労したことと乗り越え方', req:true, value:'チーム開発で意見が対立した際、全員の要件を可視化し合意形成を図りました。', max:400},
+    ]},
+    { title:'セクション5：生成AI・スキル', fields:[
+      {type:'area', label:'自己学習における生成AIの利活用事例', req:true, value:'卒業研究のコードレビューやエラー解決の壁打ちにClaudeを活用し、実装スピードと理解度が向上しました。', max:500},
+      {type:'area', label:'生成AI時代のITエンジニアに求められること（既に行っている事／これから行う事）', req:true, value:'1. 基礎の言語化と検証。2. AIを前提とした設計力と、出力を評価する目を養うこと。', max:500},
+    ]},
+    { title:'セクション6：希望条件', fields:[
+      {type:'chips', label:'希望する業務（すべて選択）', req:true, chips:['アプリケーション開発','組込みLinux開発','制御システム開発','車載システム開発','IoTシステム開発','品質向上支援','電子制御HW開発','AIシステム開発','ロボットシステム開発'], sel:[0,7]},
+      {type:'chips', label:'希望する勤務地', req:true, chips:['名古屋本社','東京本社','西日本支社（松江）'], sel:[0]},
+      {type:'area', label:'志望する業界と職種、当社の志望順位', req:true, value:'IT業界・アプリ/AIエンジニア職を志望。当社が第一志望です。', max:300},
+    ]},
+  ];
+
+  componentDidMount(){ this.startInterviewTimers(); }
+  componentWillUnmount(){ clearInterval(this._t); clearInterval(this._c); }
+
+  startInterviewTimers(){
+    clearInterval(this._t); clearInterval(this._c);
+    // conversation loop: speaking -> listening -> next question
+    this._t = setInterval(()=>{
+      this.setState(s=>{
+        if(s.screen!=='C') return {};
+        if(s.phase==='speaking') return {phase:'listening'};
+        // listening -> advance
+        const next=(s.qIdx+1)%this.questions.length;
+        return {phase:'speaking', qIdx:next};
+      });
+    }, 3200);
+    this._c = setInterval(()=>{
+      this.setState(s=> s.screen==='C' ? {seconds:s.seconds+1} : {});
+    }, 1000);
+  }
+
+  fmt(sec){ const m=Math.floor(sec/60), s=sec%60; return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; }
+
+  tabStyle(on){ return `white-space:nowrap;border:none;cursor:pointer;font:600 12.5px 'Noto Sans JP';padding:8px 14px;border-radius:8px;${on?'background:#2f57d4;color:#fff':'background:none;color:#667085'}`; }
+  drawerTab(on){ return `white-space:nowrap;border:none;background:none;cursor:pointer;padding:9px 14px;font:600 13px 'Noto Sans JP';${on?'color:#2f57d4;border-bottom:2px solid #2f57d4':'color:#8a92a6;border-bottom:2px solid transparent'}`; }
+  badge(kind){
+    const m={submitted:'color:#1d6fb8;background:#e3f0fb',scheduled:'color:#b45309;background:#fdf0dd',unsubmitted:'color:#697386;background:#eef0f5',done:'color:#12805c;background:#e2f5ec'}[kind];
+    return `white-space:nowrap;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;${m}`;
+  }
+
+  renderVals(){
+    const s=this.state;
+    const R=React.createElement;
+
+    // interview eq bars
+    const heights=[26,38,20,32];
+    const eqBars = s.phase==='speaking'
+      ? heights.map((h,i)=>R('span',{key:i,style:{width:5,height:h,borderRadius:99,background:'#fff',display:'inline-block',animation:`eq 1s ${i*0.15}s ease-in-out infinite`}}))
+      : R('span',{style:{width:26,height:26,borderRadius:'50%',border:'3px solid rgba(255,255,255,.5)',borderTopColor:'#fff',display:'inline-block'}});
+
+    const ring = (inset,delay)=>`position:absolute;inset:${inset}px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #7d98f2, #2f57d4 70%);opacity:${s.phase==='speaking'?'0.28':'0.12'};animation:pulse 2.6s ${delay}s ease-in-out infinite`;
+
+    const sec=this.esSections[s.esStep-1];
+    const esFields=(sec?sec.fields:[]).map(f=>{
+      const wide = f.type==='area'||f.type==='chips';
+      const base={label:f.label, reqStyle:f.req?'color:#d43b3b':'display:none', pcCol: wide?'grid-column:1 / -1;':''};
+      if(f.type==='input') return {...base,isInput:true,isArea:false,isChips:false,isSeg:false,value:f.value||'',ph:f.ph||''};
+      if(f.type==='area') return {...base,isInput:false,isArea:true,isChips:false,isSeg:false,value:f.value||'',count:`${(f.value||'').length} / ${f.max}`};
+      if(f.type==='chips') return {...base,isInput:false,isArea:false,isChips:true,isSeg:false,chips:f.chips.map((c,i)=>({label:(f.sel.includes(i)?'✓ ':'')+c,style:f.sel.includes(i)?"white-space:nowrap;font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:99px;border:1.5px solid #2f57d4;background:#eef2fd;color:#2f57d4":"white-space:nowrap;font-size:12.5px;padding:7px 13px;border-radius:99px;border:1px solid #d4d9e4;color:#667085"}))};
+      if(f.type==='seg') return {...base,isInput:false,isArea:false,isChips:false,isSeg:true,segs:f.segs.map((c,i)=>({label:c,style:f.sel===i?"white-space:nowrap;flex:1;text-align:center;padding:10px;border-radius:9px;border:1.5px solid #2f57d4;background:#eef2fd;color:#2f57d4;font-size:13px;font-weight:700":"white-space:nowrap;flex:1;text-align:center;padding:10px;border-radius:9px;border:1px solid #d4d9e4;color:#667085;font-size:13px"}))};
+      return base;
+    });
+
+    const rows=s.rows.map((r,i)=>({
+      name:r.name, time:r.time, status:r.status, action:r.action,
+      rowStyle:`display:grid;grid-template-columns:170px 140px 110px minmax(0,1fr) minmax(0,1fr) 88px;align-items:center;padding:13px 20px;border-bottom:${i<s.rows.length-1?'1px solid #eef0f5':'none'};${i===0?'background:#f5f8ff':''}`,
+      badgeStyle:this.badge(r.kind),
+      esUrl:r.es, esPending:!r.es,
+      ivUrl:r.iv, ivDone:!r.iv && r.kind!=='unsubmitted' ? true : false,
+      esCopyLabel:s.copied['es'+i]?'✓ 済':'コピー',
+      ivCopyLabel:s.copied['iv'+i]?'✓ 済':'コピー',
+      copyEs:()=>this.copy('es'+i),
+      copyIv:()=>this.copy('iv'+i),
+      openDetail:()=>this.setState({detailOpen:true,detailIdx:i,detailTab: r.kind==='done'?'log':'es'}),
+    }));
+    // fix unsubmitted iv display
+    rows.forEach((r,i)=>{ if(s.rows[i].kind==='unsubmitted'){ r.ivDone=false; } });
+
+    const dr=s.rows[s.detailIdx]||s.rows[0];
+
+    // PC interview visuals
+    const eqBarsPc = s.phase==='speaking'
+      ? [34,50,26,42].map((h,i)=>R('span',{key:i,style:{width:7,height:h,borderRadius:99,background:'#fff',display:'inline-block',animation:`eq 1s ${i*0.15}s ease-in-out infinite`}}))
+      : R('span',{style:{width:34,height:34,borderRadius:'50%',border:'4px solid rgba(255,255,255,.5)',borderTopColor:'#fff',display:'inline-block'}});
+    const ringPc = (inset,delay)=>`position:absolute;inset:${inset}px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #7d98f2, #2f57d4 70%);opacity:${s.phase==='speaking'?'0.3':'0.14'};animation:pulse 2.6s ${delay}s ease-in-out infinite`;
+
+    // ES section nav (PC)
+    const esNav = this.esSections.map((sec2,i)=>{
+      const on=i+1===s.esStep, done=i+1<s.esStep;
+      return {
+        num: done?'✓':String(i+1),
+        name: sec2.title.replace(/^セクション\d+：/,''),
+        go:()=>this.setState({esStep:i+1}),
+        style:`display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;cursor:pointer;font-size:12.5px;font-weight:${on?'700':'500'};color:${on?'#2f57d4':'#3a4358'};background:${on?'#eef2fd':'transparent'}`,
+        numStyle:`flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:${on||done?'#fff':'#8a92a6'};background:${on?'#2f57d4':done?'#12805c':'#e4e7ee'}`,
+      };
+    });
+
+    return {
+      isA:s.screen==='A',
+      isBsp:s.screen==='B'&&s.device==='sp', isBpc:s.screen==='B'&&s.device==='pc',
+      isCsp:s.screen==='C'&&s.device==='sp', isCpc:s.screen==='C'&&s.device==='pc',
+      showDevice:s.screen==='B'||s.screen==='C',
+      setSp:()=>this.setState({device:'sp'}), setPc:()=>this.setState({device:'pc'}),
+      spStyle:this.tabStyle(s.device==='sp'), pcStyle:this.tabStyle(s.device==='pc'),
+      esNav, eqBarsPc, ringPc1:ringPc(0,0), ringPc2:ringPc(24,0.3),
+      statusColorPc:s.phase==='speaking'?'#8fb0ff':'#5ce8a4',
+      showA:()=>this.setState({screen:'A'}),
+      showB:()=>this.setState({screen:'B'}),
+      showC:()=>{this.setState({screen:'C'}); this.startInterviewTimers();},
+      tabAStyle:this.tabStyle(s.screen==='A'),
+      tabBStyle:this.tabStyle(s.screen==='B'),
+      tabCStyle:this.tabStyle(s.screen==='C'),
+
+      count:s.rows.length, rows,
+
+      addOpen:s.addOpen, addName:s.addName, addDate:s.addDate, addTime:s.addTime,
+      openAdd:()=>this.setState({addOpen:true}),
+      closeAdd:()=>this.setState({addOpen:false}),
+      stop:(e)=>e.stopPropagation(),
+      setAddName:(e)=>this.setState({addName:e.target.value}),
+      setAddDate:(e)=>this.setState({addDate:e.target.value}),
+      setAddTime:(e)=>this.setState({addTime:e.target.value}),
+      submitAdd:()=>{
+        const nm=s.addName.trim()||'新規 応募者';
+        const tok=Math.random().toString(36).slice(2,10);
+        const row={name:nm,time:`${s.addDate.slice(5)} ${s.addTime}`,status:'ES未提出',kind:'unsubmitted',es:`/es/${tok}…`,iv:null,action:'詳細 →'};
+        this.setState({rows:[...s.rows,row],addOpen:false,addName:''});
+      },
+
+      detailOpen:s.detailOpen,
+      closeDetail:()=>this.setState({detailOpen:false}),
+      detailName:dr.name, detailTime:dr.time, detailInitial:dr.name.slice(0,1),
+      esTabActive:s.detailTab==='es', logTabActive:s.detailTab==='log',
+      showEsTab:()=>this.setState({detailTab:'es'}),
+      showLogTab:()=>this.setState({detailTab:'log'}),
+      esTabStyle:this.drawerTab(s.detailTab==='es'),
+      logTabStyle:this.drawerTab(s.detailTab==='log'),
+
+      // ES form
+      esStep:s.esStep, esPct:`${Math.round(s.esStep/6*100)}%`,
+      esSectionTitle:sec?sec.title:'', esFields,
+      esCanBack:s.esStep>1, esCanBackNo:s.esStep===1,
+      esBack:()=>this.setState(st=>({esStep:Math.max(1,st.esStep-1)})),
+      esNext:()=>this.setState(st=>({esStep:st.esStep>=6?6:st.esStep+1})),
+      esNextLabel:s.esStep>=6?'提出する':'次のセクションへ',
+
+      // interview
+      clock:this.fmt(s.seconds), qNum:s.qIdx+1, question:this.questions[s.qIdx],
+      statusText:s.phase==='speaking'?'AI面接官が話しています…':'あなたの回答を聞いています…',
+      statusColor:s.phase==='speaking'?'#2f57d4':'#12805c',
+      answerPreview:s.phase==='listening'?this.answers[s.qIdx]:'',
+      eqBars, ring1Style:ring(0,0), ring2Style:ring(16,0.3),
+      restart:()=>this.setState({qIdx:0,phase:'speaking'}),
+    };
+  }
+
+  copy(key){
+    this.setState(s=>({copied:{...s.copied,[key]:true}}));
+    setTimeout(()=>this.setState(s=>{const c={...s.copied};delete c[key];return {copied:c};}),1400);
+  }
+}
+</script>
+</body>
+</html>

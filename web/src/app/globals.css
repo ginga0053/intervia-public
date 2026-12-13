@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/*
+ * デザイントークン
+ * 出典: design_handoff_ai_interviewer/README.md「Design Tokens」
+ * プロトタイプの生の値はここに集約する。コンポーネント側で色を直接
+ * 書かず、必ずこのトークン経由で参照すること。
+ */
+@theme {
+  /* --- ブランド --- */
+  --color-primary: #2f57d4;
+  --color-primary-hover: #1e3fa8;
+  --color-primary-soft: #eef2fd;
+
+  /* --- 面 --- */
+  --color-shell: #e9ebf0;
+  --color-surface: #ffffff;
+  --color-canvas: #f7f8fb; /* 管理本体 */
+  --color-row-highlight: #f5f8ff; /* テーブル1行目 */
+  --color-thead: #fafbfd; /* テーブルヘッダー行 */
+  --color-note: #f5f7fc; /* 注意書きボックス */
+  --color-bubble: #f5f6f9; /* AI発話の吹き出し / 質問カード */
+  --color-code: #f2f4f8; /* URL の code 背景 */
+  --color-avatar: #dfe5f2;
+
+  /* --- テキスト --- */
+  --color-ink: #1c2333; /* 見出し */
+  --color-body: #3a4358; /* 本文 */
+  --color-muted: #667085; /* 補助 */
+  --color-faint: #8a92a6; /* 微弱 */
+  --color-fainter: #9aa1b2;
+  --color-faintest: #b7bdc9;
+  --color-avatar-ink: #4b5875;
+  --color-disabled-ink: #c2c8d4; /* 無効状態のボタン文字 */
+
+  /* --- 罫線 --- */
+  --color-line: #e4e7ee;
+  --color-line-soft: #eef0f5;
+  --color-field: #d4d9e4; /* 入力枠 */
+  --color-bubble-line: #e9ecf2;
+  --color-bubble-line-self: #dde5fb;
+
+  /* --- ステータス（文字色 / 背景色） --- */
+  --color-st-submitted: #1d6fb8;
+  --color-st-submitted-bg: #e3f0fb;
+  --color-st-scheduled: #b45309;
+  --color-st-scheduled-bg: #fdf0dd;
+  --color-st-unsubmitted: #697386;
+  --color-st-unsubmitted-bg: #eef0f5;
+  --color-st-done: #12805c;
+  --color-st-done-bg: #e2f5ec;
+
+  /* --- 危険 / 終了 --- */
+  --color-danger: #d43b3b;
+  --color-danger-soft: #fdecec; /* 面接スマホ の経過時間バッジ背景 */
+  --color-danger-strong: #e14b4b; /* 面接PC の終了ボタン */
+
+  /* --- 面接画面の状態色 --- */
+  --color-listening-ink: #12805c; /* speaking 側は primary をそのまま使う */
+
+  /* --- タイポグラフィ --- */
+  --font-sans: var(--font-noto-sans-jp), system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+
+  /* --- 角丸 --- */
+  --radius-control: 8px; /* ボタン / 入力 */
+  --radius-control-lg: 9px; /* セグメント / セクションナビ */
+  --radius-card: 12px;
+  --radius-panel: 14px; /* 画面Aの外側カード */
+  --radius-modal: 16px;
+  --radius-bezel: 26px; /* スマホベゼル */
+  --radius-pill: 99px; /* バッジ / チップ */
+
+  /* --- 影 --- */
+  --shadow-card: 0 1px 3px rgba(20, 30, 60, 0.06);
+  --shadow-modal: 0 20px 60px rgba(20, 30, 60, 0.28);
+  --shadow-drawer: -12px 0 40px rgba(20, 30, 60, 0.2);
+  --shadow-primary: 0 1px 2px rgba(47, 87, 212, 0.35);
+  --shadow-device: 0 18px 50px rgba(20, 30, 60, 0.16); /* スマホベゼル */
+
+  /* --- アニメーション（プロトタイプの @keyframes を移植） --- */
+  --animate-eq: eq 1s ease-in-out infinite; /* 波形イコライザー */
+  --animate-pulse-ring: pulse-ring 2.6s ease-in-out infinite; /* アバターのリング */
+  --animate-fadein: fadein 0.18s ease; /* モーダル */
+  --animate-fadein-drawer: fadein 0.2s ease; /* ドロワー */
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
+ * グラデーション。@theme はユーティリティを生成する名前空間しか扱わないため、
+ * 素の CSS 変数としてここに置く。README「Design Tokens」のアバター球ほか。
+ */
+:root {
+  --gradient-avatar-core: radial-gradient(circle at 32% 28%, #5f7ff0, #2543ab 75%);
+  --gradient-avatar-ring: radial-gradient(circle at 35% 30%, #7d98f2, #2f57d4 70%);
+  /* 面接PCのステージ背景。白地に敷くため、プロトタイプ（ダーク面・alpha .22）
+     より薄くして淡い青のハローに留める。 */
+  --gradient-stage: radial-gradient(
+    600px 400px at 50% 40%,
+    rgba(47, 87, 212, 0.08),
+    transparent
+  );
+}
+
+/* プロトタイプ準拠のベーススタイル。配色は全画面 light 固定で、
+   prefers-color-scheme には追随しない。 */
+body {
+  background: var(--color-shell);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+textarea {
+  resize: none;
+}
